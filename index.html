@@ -26,12 +26,17 @@ let rvx=b.vx-a.vx,rvy=b.vy-a.vy,dot=rvx*ux+rvy*uy;if(dot<0){a.vx+=dot*ux*.6;a.vy
 if(balls.some(b=>b.y-L[b.lv][1]<70&&Math.abs(b.vy)<.2&&b.y>80))over=true;
 draw();requestAnimationFrame(step)}
 function draw(){x.clearRect(0,0,380,520);x.strokeStyle='#e07a5f';x.setLineDash([6,6]);x.beginPath();x.moveTo(0,70);x.lineTo(380,70);x.stroke();x.setLineDash([]);
-for(let b of balls){let[name,r,col]=L[b.lv];x.beginPath();x.arc(b.x,b.y,r,0,7);x.fillStyle=col;x.fill();x.strokeStyle='#8a5a2b';x.lineWidth=2;x.stroke();
-x.fillStyle='#fff';x.beginPath();x.arc(b.x-r*.32,b.y-r*.15,r*.16,0,7);x.arc(b.x+r*.32,b.y-r*.15,r*.16,0,7);x.fill();
-x.fillStyle='#2e7d32';x.beginPath();x.arc(b.x-r*.32,b.y-r*.15,r*.1,0,7);x.arc(b.x+r*.32,b.y-r*.15,r*.1,0,7);x.fill();
-x.fillStyle='#222';x.beginPath();x.arc(b.x-r*.32,b.y-r*.15,r*.05,0,7);x.arc(b.x+r*.32,b.y-r*.15,r*.05,0,7);x.fill();
-x.strokeStyle='#5a3c14';x.beginPath();x.moveTo(b.x-r*.2,b.y+r*.25);x.lineTo(b.x+r*.2,b.y+r*.25);x.stroke();
-x.fillStyle='#5a3c14';x.font='700 '+Math.max(10,r*.32)+'px sans-serif';x.textAlign='center';x.fillText(name,b.x,b.y+r*.62)}
+for(let b of balls){let[name,r]=L[b.lv];x.beginPath();x.arc(b.x,b.y,r,0,7);x.fillStyle='#f7e26b';x.fill();x.strokeStyle='#d9b93a';x.lineWidth=2;x.stroke();
+x.beginPath();x.ellipse(b.x,b.y+r*.45,r*.55,r*.38,0,0,7);x.fillStyle='#fff3b0';x.fill();
+let ex=r*.34,ey=b.y-r*.22,er=r*.17;
+for(let s of[-1,1]){x.beginPath();x.ellipse(b.x+s*ex,ey,er*.8,er,0,0,7);x.fillStyle='#8dff6a';x.fill();
+x.beginPath();x.ellipse(b.x+s*ex,ey,er*.42,er*.55,0,0,7);x.fillStyle='#111';x.fill();
+x.beginPath();x.arc(b.x+s*ex-er*.2,ey-er*.3,er*.16,0,7);x.fillStyle='#fff';x.fill()}
+x.strokeStyle='#5a3c14';x.lineWidth=Math.max(2,r*.05);x.beginPath();
+if(b.lv%3===0){x.moveTo(b.x-r*.22,b.y+r*.08);x.lineTo(b.x+r*.22,b.y+r*.08)}
+else if(b.lv%3===1){x.arc(b.x,b.y+r*.02,r*.24,.15*Math.PI,.85*Math.PI)}
+else{x.moveTo(b.x-r*.2,b.y+r*.14);x.quadraticCurveTo(b.x,b.y-r*.05,b.x+r*.2,b.y+r*.14)}
+x.stroke();x.fillStyle='#5a3c14';x.font='700 '+Math.max(10,r*.3)+'px sans-serif';x.textAlign='center';x.fillText(name,b.x,b.y+r*.72)}
 document.getElementById('info').textContent=over?('满了！分数 '+score+'，点重开'):('分数 '+score+' · 点上方掉落，同级合成大奶娃')}
 step();
 </script></body></html>
